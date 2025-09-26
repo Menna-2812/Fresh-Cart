@@ -11,9 +11,8 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
 
   const [isInWishlist, setIsInWishlist] = useState(false);
 
-  // ✅ check if this product is already in wishlist
   useEffect(() => {
-    if (products?.some((p: any) => p._id === id)) {
+    if (products?.some(( p ) => p._id === id)) {
       setIsInWishlist(true);
     } else {
       setIsInWishlist(false);
@@ -21,7 +20,6 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
   }, [products, id]);
 
   async function handleAddToWishlist() {
-    // prevent double-adding
     if (isInWishlist) {
       toast.info("This product is already in your wishlist!", {
         duration: 1000,
@@ -53,7 +51,7 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
         duration: 1000,
         position: "top-center",
       });
-      setIsInWishlist(true); // ✅ update UI
+      setIsInWishlist(true); 
     }
   }
 

@@ -18,7 +18,7 @@ export default function ForgotPasswordClient() {
       await forgotPasswordAction(values.email);
       toast.success("Reset code sent to your email");
       router.push("/verifycode");
-    } catch (error: any) {
+    } catch (error) {
       toast.error(error.message || "Something went wrong");
     }
   }

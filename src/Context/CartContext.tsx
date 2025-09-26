@@ -73,6 +73,7 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
             setNumOfCart(0)
             setTotalCartPrice(0)
             setProducts([])
+            console.log(data)
         }
         catch (error) {
             console.log(error)
