@@ -10,11 +10,12 @@ import Loading from "@/app/loading";
 
 const CartClient = () => {
   const { isLoading, products, totalCartPrice, removeCartItem, updateCart, clearCart } =
-    useContext(cartContext);
+  useContext(cartContext)!; 
+
 
   async function removeItem(id: string) {
     const data = await removeCartItem(id);
-    if (data.status === "success") {
+    if (data?.status === "success") {
       toast.success("Success to remove this item", {
         duration: 1000,
         position: "top-center",

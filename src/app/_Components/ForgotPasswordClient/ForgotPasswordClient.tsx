@@ -19,7 +19,11 @@ export default function ForgotPasswordClient() {
       toast.success("Reset code sent to your email");
       router.push("/verifycode");
     } catch (error) {
-      toast.error(error.message || "Something went wrong");
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else {
+        toast.error("Something went wrong");
+      }
     }
   }
 

@@ -6,8 +6,16 @@ import { toast } from "sonner";
 import { cartContext } from "@/Context/CartContext";
 import { useRouter } from "next/navigation";
 
+type CartResponse = {
+  status: "success" | "error";
+  message: string;
+};
+
 const AddToCartBtn = ({ id }: { id: string }) => {
-  const { AddProductToCart } = useContext(cartContext);
+  const { AddProductToCart } = useContext(cartContext) as {
+    AddProductToCart: (id: string) => Promise<CartResponse | null>;
+  };
+
   const router = useRouter();
 
   async function handleAddToCart() {
@@ -19,7 +27,7 @@ const AddToCartBtn = ({ id }: { id: string }) => {
           duration: 1000,
           position: "top-center",
         });
-        router.push("/login"); 
+        router.push("/login");
       } else {
         toast.error(data?.message || "Failed to add product", {
           duration: 1000,

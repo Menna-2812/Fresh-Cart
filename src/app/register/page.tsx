@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { useForm } from 'react-hook-form'
 import { RegisterSchemaType, registerSchema } from '@/schema/register.schema'
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 import { toast } from "sonner"
 import { useRouter } from 'next/navigation'
 
@@ -20,11 +20,11 @@ const Register = () => {
 
   const form = useForm<RegisterSchemaType>({
     defaultValues: {
-      "name": "",
-      "email": "",
-      "password": "",
-      "rePassword": "",
-      "phone": ""
+      name: "",
+      email: "",
+      password: "",
+      rePassword: "",
+      phone: ""
     },
     resolver: zodResolver(registerSchema)
   })
@@ -39,13 +39,20 @@ const Register = () => {
       router.push('/login')
     }
     catch (error) {
-      console.log(error)
-      toast.error(error.response.data.message, {
-        position: 'top-center',
-        duration: 3000
-      })
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Registration failed", {
+          position: 'top-center',
+          duration: 3000
+        })
+      } else {
+        toast.error("Something went wrong", {
+          position: 'top-center',
+          duration: 3000
+        })
+      }
     }
   }
+
   return (
     <div className='mx-auto px-5 md:px-0 w-full my-12 md:w-1/2'>
       <h1 className='text-3xl text-center font-bold mb-5'>Register Form</h1>
@@ -95,7 +102,7 @@ const Register = () => {
             name="rePassword"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>rePassword</FormLabel>
+                <FormLabel>Confirm Password</FormLabel>
                 <FormControl>
                   <Input type="password" placeholder="Confirm your password" {...field} />
                 </FormControl>

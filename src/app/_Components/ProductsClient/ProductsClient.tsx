@@ -22,7 +22,6 @@ const ProductsClient = ({ products }: { products: Product[], showTitle?: boolean
         />
       </div>
 
-      {/* Products grid */}
       <div className="flex flex-wrap">
         {filtered.length > 0 ? (
           filtered.map((product: Product, idx: number) => (
