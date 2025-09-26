@@ -1,20 +1,20 @@
 "use client"
-import React from 'react'
+import React, { useEffect } from 'react'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { useForm } from 'react-hook-form'
 import { RegisterSchemaType, registerSchema } from '@/schema/register.schema'
 import axios from 'axios'
 import { toast } from "sonner"
 import { useRouter } from 'next/navigation'
 
-export const metadata = {
-  title: "Register",
-};
-
 const Register = () => {
+
+  useEffect(() => {
+    document.title = "Register"
+  }, [])
 
   const router = useRouter()
 

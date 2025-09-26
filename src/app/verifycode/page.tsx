@@ -1,5 +1,4 @@
 "use client"
-
 import { useForm } from "react-hook-form"
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
@@ -7,14 +6,14 @@ import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { verifyResetCodeAction } from "@/AuthActions/verifyResetCodeAction"
+import { useEffect } from "react"
 
 type FormType = { code: string }
 
-export const metadata = {
-  title: "Verify Code",
-};
-
 export default function VerifyCodePage() {
+   useEffect(() => {
+    document.title = "Verify Code"  
+  }, [])
   const router = useRouter()
   const form = useForm<FormType>({ defaultValues: { code: "" } })
 

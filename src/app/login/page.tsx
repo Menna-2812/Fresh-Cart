@@ -1,5 +1,5 @@
 "use client"
-import React from 'react'
+import React, { useEffect } from 'react'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,11 +10,13 @@ import { toast } from "sonner"
 import { signIn } from "next-auth/react"
 import  Link  from 'next/link';
 
-export const metadata = {
-  title: "Login Now",
-};
+
 
 const Login = () => {
+
+  useEffect(() => {
+    document.title = "Login Now"  
+  }, [])
 
   const form = useForm<LoginSchemaType>({
     defaultValues: {

@@ -1,5 +1,5 @@
 "use client"
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { wishlistContext } from '@/Context/WishlistContext';
 import Image from 'next/image';
 import { Wishlist } from '@/types/wishlist.type';
@@ -7,11 +7,11 @@ import AddToCartBtn from '../_Components/AddToCartBtn/AddToCartBtn';
 import { toast } from 'sonner';
 import Loading from '../loading';
 
-export const metadata = {
-  title: "Wish List",
-};
-
 const WishList = () => {
+
+    useEffect(() => {
+        document.title = "Wish List"
+    }, [])
 
     const { isLoading, products, removeWishlistItem } = useContext(wishlistContext)
 

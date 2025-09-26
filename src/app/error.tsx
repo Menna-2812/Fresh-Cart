@@ -2,16 +2,14 @@
 
 import { useEffect } from 'react'
 
-export const metadata = {
-  title: "Error",
-};
 
 export default function Error(
-    { error, reset, }: {
-        error: Error & { digest?: string }
+
+    { error, reset, }: {error: Error & { digest?: string }
         reset: () => void
     }) {
     useEffect(() => {
+        document.title = "Error"
         console.error(error)
     }, [error])
 

@@ -1,5 +1,5 @@
 "use client"
-import React, { useContext, useRef } from 'react'
+import React, { useContext, useEffect, useRef } from 'react'
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { cartContext } from '@/Context/CartContext';
@@ -8,11 +8,14 @@ import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { onlinePaymentAction } from '@/paymentActions/onlinePayment';
 
-export const metadata = {
-  title: "Payment Page",
-};
+
 
 const Payment = () => {
+
+    useEffect(() => {
+        document.title = "Payment"
+    }, [])
+
     const router = useRouter();
     const { cartId, afterPayment } = useContext(cartContext)
     const details = useRef("")

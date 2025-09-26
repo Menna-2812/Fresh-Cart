@@ -7,14 +7,17 @@ import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { resetPasswordAction } from "@/AuthActions/resetPasswordAction"
+import { useEffect } from "react"
 
 type FormType = { email: string; newPassword: string }
 
-export const metadata = {
-  title: "Reset Password",
-};
 
 export default function ResetPasswordPage() {
+
+  useEffect(() => {
+    document.title = "Reset Password"
+  }, [])
+  
   const router = useRouter()
   const form = useForm<FormType>({ defaultValues: { email: "", newPassword: "" } })
 
