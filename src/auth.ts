@@ -1,4 +1,4 @@
-import { AuthOptions } from 'next-auth';
+import { AuthOptions, User } from 'next-auth';
 import CredentialsProvider from "next-auth/providers/credentials";
 import { jwtDecode } from "jwt-decode";
 
@@ -30,11 +30,14 @@ export const authOptions: AuthOptions = {
                     if (payload.message === 'success' && payload.token) {
                         const { id }: { id: string } = jwtDecode(payload.token)
                         return {
-                            id: id,
-                            name: payload.user?.name || "",
-                            email: payload.user?.email || "",
                             token: payload.token,
-                        };
+                            user: {
+                                id: id,
+                                name: payload.user?.name || "",
+                                email: payload.user?.email || "",
+                                role: payload.user?.role || "",
+                            },
+                        } as unknown as User; 
                     }
 
                     throw new Error(payload.message || "Failed to Login")
