@@ -1,27 +1,28 @@
 "use client";
 
 import React, { useContext, useEffect, useState } from "react";
-import { wishlistContext } from "./../../../Context/WishlistContext";
+import { wishlistContext } from "@/Context/WishlistContext";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Product } from "@/types/cart.type"; // assuming your Product type is here
+import { Wishlist } from "@/types/wishlist.type";
 
 const AddToWishlistBtn = ({ id }: { id: string }) => {
-  const { AddProductToWishlist, products } = useContext(wishlistContext) as {
-    AddProductToWishlist: (id: string) => Promise<{ status: string; message?: string } | undefined>;
-    products: Product[];
-  };
-
+  const wishlistCtx = useContext(wishlistContext);
   const router = useRouter();
   const [isInWishlist, setIsInWishlist] = useState(false);
 
+  if (!wishlistCtx) {
+    throw new Error("WishlistContext not found");
+  }
+
+  const { AddProductToWishlist, products, isLoading } = wishlistCtx;
+
+  
   useEffect(() => {
-    if (products?.some((p: Product) => p._id === id)) {
-      setIsInWishlist(true);
-    } else {
-      setIsInWishlist(false);
+    if (!isLoading) {
+      setIsInWishlist(products?.some((p: Wishlist) => p._id === id) ?? false);
     }
-  }, [products, id]);
+  }, [products, id, isLoading]);
 
   async function handleAddToWishlist() {
     if (isInWishlist) {
@@ -56,28 +57,25 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
           duration: 1000,
           position: "top-center",
         });
-        setIsInWishlist(true);
+        setIsInWishlist(true); 
       }
     } catch (error) {
-      if (error instanceof Error) {
-        toast.error(error.message, {
-          duration: 1000,
-          position: "top-center",
-        });
-      } else {
-        toast.error("Something went wrong!", {
-          duration: 1000,
-          position: "top-center",
-        });
-      }
+      toast.error(
+        error instanceof Error ? error.message : "Something went wrong!",
+        { duration: 1000, position: "top-center" }
+      );
     }
   }
+
+ 
+  if (isLoading) return <i className="fa-solid fa-heart text-2xl text-gray-300 cursor-pointer"></i>;
 
   return (
     <i
       onClick={handleAddToWishlist}
-      className={`fa-solid fa-heart text-2xl text-center cursor-pointer transition-colors duration-300 ${isInWishlist ? "text-red-500" : "text-black"
-        }`}
+      className={`fa-solid fa-heart text-2xl cursor-pointer transition-colors duration-300 ${
+        isInWishlist ? "text-red-500" : "text-black"
+      }`}
     ></i>
   );
 };

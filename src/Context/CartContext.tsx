@@ -24,7 +24,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await AddToCartAction(id);
       await getUserCart();
       return data;
-    } catch (error) {
+    } 
+    catch {
       return { status: "error", message: "Something went wrong" };
     }
   }
@@ -37,7 +38,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setProducts(data.data.products);
       setTotalCartPrice(data.data.totalCartPrice);
       setCartId(data.cartId);
-    } finally {
+    } 
+    finally {
       setIsLoading(false);
     }
   }
@@ -49,7 +51,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setProducts(data.data.products);
       setTotalCartPrice(data.data.totalCartPrice);
       return { status: "success", message: "Item removed" };
-    } catch {
+    } 
+    catch {
       return { status: "error", message: "Failed to remove item" };
     }
   }
@@ -61,7 +64,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setProducts(data.data.products);
       setTotalCartPrice(data.data.totalCartPrice);
       return { status: "success", message: "Cart updated" };
-    } catch {
+    } 
+    catch {
       return { status: "error", message: "Failed to update cart" };
     }
   }

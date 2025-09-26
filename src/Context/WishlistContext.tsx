@@ -1,19 +1,14 @@
 "use client";
 
-import { removeWishlistItemAction } from "@/WishListAction/RemoveFromWishlist";
+import { createContext, useEffect, useState, ReactNode } from "react";
+import { WishlistContext } from "@/types/WishlistContext.type";
+import { Wishlist } from "@/types/wishlist.type";
 import { AddToWishlistAction } from "@/WishListAction/AddToWishList";
 import { getUserWishlistAction } from "@/WishListAction/GetUserWishlist";
-import { createContext, useEffect, useState, ReactNode } from "react";
-import { Wishlist, WishlistResponse } from "@/types/wishlist.type";
+import { removeWishlistItemAction } from "@/WishListAction/RemoveFromWishlist";
 
-interface WishlistContextType {
-  isLoading: boolean;
-  products: Wishlist[];
-  AddProductToWishlist: (id: string) => Promise<WishlistResponse | undefined>;
-  removeWishlistItem: (id: string) => Promise<WishlistResponse | undefined>;
-}
-
-export const wishlistContext = createContext<WishlistContextType | null>(null);
+// Set proper type
+export const wishlistContext = createContext<WishlistContext | null>(null);
 
 const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +16,7 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
 
   async function AddProductToWishlist(id: string) {
     try {
-      const data: WishlistResponse = await AddToWishlistAction(id);
+      const data = await AddToWishlistAction(id);
       await getUserWishlist();
       return data;
     } catch (error) {
@@ -32,10 +27,8 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
   async function getUserWishlist() {
     setIsLoading(true);
     try {
-      const data: WishlistResponse = await getUserWishlistAction();
+      const data = await getUserWishlistAction();
       setProducts(data.data);
-    } catch (error) {
-      console.log(error);
     } finally {
       setIsLoading(false);
     }
@@ -43,9 +36,9 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
 
   async function removeWishlistItem(id: string) {
     try {
-      const data: WishlistResponse = await removeWishlistItemAction(id);
+      const data = await removeWishlistItemAction(id);
       if (data.status === "success") {
-        const wishlist: WishlistResponse = await getUserWishlistAction();
+        const wishlist = await getUserWishlistAction();
         setProducts(wishlist.data);
       }
       return data;
@@ -59,9 +52,7 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <wishlistContext.Provider
-      value={{ AddProductToWishlist, isLoading, products, removeWishlistItem }}
-    >
+    <wishlistContext.Provider value={{ isLoading, products, AddProductToWishlist, removeWishlistItem }}>
       {children}
     </wishlistContext.Provider>
   );

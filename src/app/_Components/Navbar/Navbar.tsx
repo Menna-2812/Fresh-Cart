@@ -93,7 +93,7 @@ const Navbar = () => {
             </div>
             {status === "authenticated" && (
               <button
-                onClick={() => signOut({ callbackUrl: "/", })} className="py-1.5 px-4 bg-transparent border-2 border-emerald-600 rounded-lg text-gray-600 hover:bg-emerald-600 hover:text-white text-sm font-medium cursor-pointer">
+                onClick={() => signOut({ callbackUrl: "/login", })} className="py-1.5 px-4 bg-transparent border-2 border-emerald-600 rounded-lg text-gray-600 hover:bg-emerald-600 hover:text-white text-sm font-medium cursor-pointer">
                 Logout
               </button>
             )}

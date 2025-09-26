@@ -16,6 +16,7 @@ const Payment = () => {
 
     const router = useRouter();
     const { cartId, afterPayment } = useContext(cartContext)!;
+    console.log("Cart ID:", cartId);
 
     const details = useRef<HTMLInputElement>(null);
     const phone = useRef<HTMLInputElement>(null);
@@ -29,14 +30,15 @@ const Payment = () => {
                 city: city.current?.value || ""
             }
         }
+        console.log(values)
         try {
             const data = await cashPaymentAction(cartId, values)
             toast.success(data.status, {
                 position: "top-center",
                 duration: 1000
             })
-            afterPayment()
             router.push("/allorders")
+            afterPayment()
         }
         catch (error) {
             console.log(error)
