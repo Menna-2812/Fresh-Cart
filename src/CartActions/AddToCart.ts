@@ -12,7 +12,7 @@ export async function AddToCartAction(id: string) {
 
   const values = { productId: id };
 
-  const { data } = await axios.post(`${process.env.API_BASE_URL}cart`,
+  const { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/cart`,
     values,
     {
       headers: {

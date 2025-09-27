@@ -12,7 +12,7 @@ export async function changePasswordAction(currentPassword: string, password: st
         rePassword: passwordConfirm
     }
 
-    const { data } = await axios.put(`${process.env.API_BASE_URL}users/changeMyPassword`, values, {
+    const { data } = await axios.put(`https://ecommerce.routemisr.com/api/v1/users/changeMyPassword`, values, {
         headers: {
             token: token as string
         }

@@ -11,7 +11,7 @@ export async function updateCartAction(id: string, count: number) {
     const value = {
         count: count
     }
-    const { data } = await axios.put(`${process.env.API_BASE_URL}cart/${id}`, value, {
+    const { data } = await axios.put(`https://ecommerce.routemisr.com/api/v1/cart/${id}`, value, {
         headers: {
             token: token as string
         }

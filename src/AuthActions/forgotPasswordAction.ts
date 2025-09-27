@@ -6,6 +6,6 @@ export async function forgotPasswordAction(email: string) {
         email: email
     }
     
-    const { data } = await axios.post(`${process.env.API_BASE_URL}v1/auth/forgotPasswords`, values)
+    const { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/auth/forgotPasswords`, values)
     return data
 }

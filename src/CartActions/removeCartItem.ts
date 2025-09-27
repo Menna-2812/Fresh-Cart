@@ -8,7 +8,7 @@ export async function removeCartItemAction(id: string){
     if(!token){
         throw Error("Login first")
     }
-    const {data} = await axios.delete(`${process.env.API_BASE_URL}cart/${id}`,{
+    const {data} = await axios.delete(`https://ecommerce.routemisr.com/api/v1/cart/${id}`,{
         headers: {
             token : token as string
         }

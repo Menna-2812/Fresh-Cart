@@ -8,7 +8,7 @@ export async function clearCartAction(){
         throw Error("Login First")
     }
 
-    const {data} = await axios.delete(`${process.env.API_BASE_URL}cart`,{
+    const {data} = await axios.delete(`https://ecommerce.routemisr.com/api/v1/cart`,{
         headers: {
             token: token as string
         }
