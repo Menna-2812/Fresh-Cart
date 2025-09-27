@@ -21,6 +21,7 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
   async function AddProductToCart(id: string) {
     try {
       const data = await AddToCartAction(id);
+      console.log(data)
       await getUserCart();
       return data;
     } 
