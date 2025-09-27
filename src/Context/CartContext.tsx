@@ -7,10 +7,9 @@ import { removeCartItemAction } from "@/CartActions/removeCartItem";
 import { updateCartAction } from "@/CartActions/updateCart";
 import { clearCartAction } from "@/CartActions/clearCart";
 import { Cart } from "@/types/cart.type";
-import { CartContextType, CartResponse } from "@/types/cartContext.type";
 import { Product } from "@/types/cart.type";
 
-export const cartContext = createContext<CartContextType | undefined>(undefined);
+export const cartContext = createContext({});
 
 const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [numOfCart, setNumOfCart] = useState(0);
@@ -25,8 +24,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       await getUserCart();
       return data;
     } 
-    catch {
-      return { status: "error", message: "Something went wrong" };
+    catch (error) {
+      console.log("AddProductToCart Error ",error);
     }
   }
 
@@ -38,13 +37,14 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setProducts(data.data.products);
       setTotalCartPrice(data.data.totalCartPrice);
       setCartId(data.cartId);
-    } 
-    finally {
       setIsLoading(false);
+    } 
+    catch(error){
+      console.log("getUserCart Error ",error)
     }
   }
 
-  async function removeCartItem(id: string): Promise<CartResponse | null> {
+  async function removeCartItem(id: string) {
     try {
       const data: Cart = await removeCartItemAction(id);
       setNumOfCart(data.numOfCartItems);
@@ -52,12 +52,12 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setTotalCartPrice(data.data.totalCartPrice);
       return { status: "success", message: "Item removed" };
     } 
-    catch {
-      return { status: "error", message: "Failed to remove item" };
+    catch(error) {
+      console.log("removeCartItem Error ",error)
     }
   }
 
-  async function updateCart(id: string, count: number): Promise<CartResponse | null> {
+  async function updateCart(id: string, count: number) {
     try {
       const data = await updateCartAction(id, count);
       setNumOfCart(data.numOfCartItems);
@@ -65,8 +65,8 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setTotalCartPrice(data.data.totalCartPrice);
       return { status: "success", message: "Cart updated" };
     } 
-    catch {
-      return { status: "error", message: "Failed to update cart" };
+    catch (error) {
+      console.log("updateCart Error ",error);
     }
   }
 
@@ -76,8 +76,9 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
       setNumOfCart(0);
       setTotalCartPrice(0);
       setProducts([]);
-    } catch (error) {
-      console.log(error);
+    } 
+    catch (error) {
+      console.log("clearCart Error ",error);
     }
   }
 

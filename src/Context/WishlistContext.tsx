@@ -1,14 +1,12 @@
 "use client";
 
 import { createContext, useEffect, useState, ReactNode } from "react";
-import { WishlistContext } from "@/types/WishlistContext.type";
 import { Wishlist } from "@/types/wishlist.type";
 import { AddToWishlistAction } from "@/WishListAction/AddToWishList";
 import { getUserWishlistAction } from "@/WishListAction/GetUserWishlist";
 import { removeWishlistItemAction } from "@/WishListAction/RemoveFromWishlist";
 
-// Set proper type
-export const wishlistContext = createContext<WishlistContext | null>(null);
+export const wishlistContext = createContext({});
 
 const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -19,8 +17,9 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
       const data = await AddToWishlistAction(id);
       await getUserWishlist();
       return data;
-    } catch (error) {
-      console.log(error);
+    } 
+    catch (error) {
+       console.log("AddProductToWishlist Error ",error);
     }
   }
 
@@ -29,8 +28,11 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
     try {
       const data = await getUserWishlistAction();
       setProducts(data.data);
-    } finally {
       setIsLoading(false);
+
+    } 
+    catch(error){
+      console.log("getUserWishlist Error",error)
     }
   }
 
@@ -42,8 +44,9 @@ const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
         setProducts(wishlist.data);
       }
       return data;
-    } catch (error) {
-      console.log(error);
+    } 
+    catch (error) {
+     console.log("removeWishlistItem Error ",error);
     }
   }
 
