@@ -1,8 +1,8 @@
-import { getMyToken } from "@/utilities/token";
+import { getAuthToken } from "@/utilities/token";
 import axios from "axios";
 
 export async function AddToWishlistAction(id: string) {
-    const token = await getMyToken();
+    const token = await getAuthToken();
     if (!token) {
         throw Error("Login First")
     }
@@ -11,7 +11,7 @@ export async function AddToWishlistAction(id: string) {
         productId: id
     }
 
-    const { data } = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}wishlist`, values, {
+    const { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/wishlist`, values, {
         headers: {
             token: token as string
         }

@@ -11,7 +11,6 @@ import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { resetPasswordAction } from "@/AuthActions/resetPasswordAction"
 
-// ✅ Schema Validation
 const resetPasswordSchema = z.object({
   email: z.string().email("Invalid email address"),
   newPassword: z.string().min(6, "Password must be at least 6 characters"),

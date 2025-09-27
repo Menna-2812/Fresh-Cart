@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { useForm } from 'react-hook-form'
 import { RegisterSchemaType, registerSchema } from '@/schema/register.schema'
-import axios, { AxiosError } from 'axios'
+import axios from 'axios'
 import { toast } from "sonner"
 import { useRouter } from 'next/navigation'
 

@@ -1,10 +1,10 @@
 "use server"
 
-import { getMyToken } from "@/utilities/token";
+import { getAuthToken } from "@/utilities/token";
 import axios from "axios";
 
 export async function AddToCartAction(id: string) {
-  const token = await getMyToken();
+  const token = await getAuthToken();
 
   if (!token) {
     throw new Error("Login first"); 
@@ -12,7 +12,7 @@ export async function AddToCartAction(id: string) {
 
   const values = { productId: id };
 
-  const { data } = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}cart`,
+  const { data } = await axios.post(`${process.env.API_BASE_URL}cart`,
     values,
     {
       headers: {

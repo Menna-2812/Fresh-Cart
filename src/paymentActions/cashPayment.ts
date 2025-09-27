@@ -1,9 +1,9 @@
 
-import { getMyToken } from '@/utilities/token';
+import { getAuthToken } from '@/utilities/token';
 import axios from 'axios';
 
 export async function cashPaymentAction(id: string, values: object){
-    const token = await getMyToken();
+    const token = await getAuthToken();
     if(!token){
         throw Error("Login First")
     }
@@ -16,3 +16,5 @@ export async function cashPaymentAction(id: string, values: object){
 
     return data
 }
+
+//https://ecommerce.routemisr.com/api/v1/orders/65cb72e38462ab02c71ee050

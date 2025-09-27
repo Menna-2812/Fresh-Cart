@@ -7,7 +7,7 @@ export async function verifyResetCodeAction(resetCode: string) {
         resetCode: resetCode
     }
 
-    const { data } = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}v1/auth/verifyResetCode`, values)
+    const { data } = await axios.post(`${process.env.API_BASE_URL}v1/auth/verifyResetCode`, values)
     return data
 
 }

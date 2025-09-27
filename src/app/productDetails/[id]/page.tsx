@@ -2,17 +2,6 @@ import getSingleProduct from '@/apis/singleProducts'
 import React from 'react'
 import Image from 'next/image'
 import AddToCartBtn from '@/app/_Components/AddToCartBtn/AddToCartBtn'
-import { Metadata } from "next";
-
-type Props = {
-  params: { id: string };
-};
-
-export function generateMetadata({ params }: Props): Metadata {
-  return {
-    title: `Product ${params.id} Details`,
-  };
-}
 
 const ProductDetails = async ({ params }: { params: { id: string } }) => {
   const { id } = await params

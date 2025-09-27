@@ -1,4 +1,3 @@
-// Context/CartContext.tsx
 "use client";
 import React, { createContext, useEffect, useState } from "react";
 import { getUserCartAction } from "@/CartActions/getUserAction";
@@ -8,8 +7,9 @@ import { updateCartAction } from "@/CartActions/updateCart";
 import { clearCartAction } from "@/CartActions/clearCart";
 import { Cart } from "@/types/cart.type";
 import { Product } from "@/types/cart.type";
+import { CartContextType, CartResponse } from "@/types/cartContext.type";
 
-export const cartContext = createContext({});
+export const cartContext = createContext<CartContextType|null>(null);
 
 const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [numOfCart, setNumOfCart] = useState(0);
@@ -45,7 +45,7 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }
 
-  async function removeCartItem(id: string) {
+  async function removeCartItem(id: string) : Promise<CartResponse | null> {
     try {
       const data: Cart = await removeCartItemAction(id);
       setNumOfCart(data.numOfCartItems);
@@ -55,10 +55,11 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
     } 
     catch(error) {
       console.log("removeCartItem Error ",error)
+      return null
     }
   }
 
-  async function updateCart(id: string, count: number) {
+  async function updateCart(id: string, count: number): Promise<CartResponse | null>  {
     try {
       const data = await updateCartAction(id, count);
       setNumOfCart(data.numOfCartItems);
@@ -68,6 +69,7 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
     } 
     catch (error) {
       console.log("updateCart Error ",error);
+      return null
     }
   }
 

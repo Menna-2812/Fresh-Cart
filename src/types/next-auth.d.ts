@@ -1,4 +1,4 @@
-import NextAuth, { DefaultSession, DefaultUser, JWT as DefaultJWT } from "next-auth";
+import  {  DefaultUser, JWT as DefaultJWT } from "next-auth";
 declare module "next-auth" {
   interface Session {
     user: {

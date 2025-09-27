@@ -5,8 +5,9 @@ import { Wishlist } from "@/types/wishlist.type";
 import { AddToWishlistAction } from "@/WishListAction/AddToWishList";
 import { getUserWishlistAction } from "@/WishListAction/GetUserWishlist";
 import { removeWishlistItemAction } from "@/WishListAction/RemoveFromWishlist";
+import { WishlistContext } from "@/types/WishlistContext.type";
 
-export const wishlistContext = createContext({});
+export const wishlistContext = createContext<WishlistContext | null>(null);
 
 const WishlistContextProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);

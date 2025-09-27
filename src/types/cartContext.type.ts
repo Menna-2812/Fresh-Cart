@@ -23,3 +23,4 @@ export interface CartContextType {
   clearCart: () => Promise<void>;
   afterPayment: () => void;
 }
+

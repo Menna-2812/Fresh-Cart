@@ -1,28 +1,25 @@
 "use client";
-
 import React, { useContext, useEffect, useState } from "react";
 import { wishlistContext } from "@/Context/WishlistContext";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Wishlist } from "@/types/wishlist.type";
 
 const AddToWishlistBtn = ({ id }: { id: string }) => {
-  const wishlistCtx = useContext(wishlistContext);
+  const context = useContext(wishlistContext);
+
+  if (!context) {
+    throw new Error("AddToWishlistBtn must be used within a WishlistContextProvider");
+  }
+
+  const { AddProductToWishlist, products } = context;
   const router = useRouter();
   const [isInWishlist, setIsInWishlist] = useState(false);
 
-  if (!wishlistCtx) {
-    throw new Error("WishlistContext not found");
-  }
-
-  const { AddProductToWishlist, products, isLoading } = wishlistCtx;
-
-  
   useEffect(() => {
-    if (!isLoading) {
-      setIsInWishlist(products?.some((p: Wishlist) => p._id === id) ?? false);
+    if (products.some((item) => item._id === id)) {
+      setIsInWishlist(true);
     }
-  }, [products, id, isLoading]);
+  }, [products, id]);
 
   async function handleAddToWishlist() {
     if (isInWishlist) {
@@ -57,7 +54,7 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
           duration: 1000,
           position: "top-center",
         });
-        setIsInWishlist(true); 
+        setIsInWishlist(true);
       }
     } catch (error) {
       toast.error(
@@ -67,16 +64,11 @@ const AddToWishlistBtn = ({ id }: { id: string }) => {
     }
   }
 
- 
-  if (isLoading) return <i className="fa-solid fa-heart text-2xl text-gray-300 cursor-pointer"></i>;
-
   return (
-    <i
-      onClick={handleAddToWishlist}
+    <i onClick={handleAddToWishlist}
       className={`fa-solid fa-heart text-2xl cursor-pointer transition-colors duration-300 ${
-        isInWishlist ? "text-red-500" : "text-black"
-      }`}
-    ></i>
+        isInWishlist ? "text-red-500" : "text-black"}`}>
+    </i>
   );
 };
 

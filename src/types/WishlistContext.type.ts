@@ -1,4 +1,3 @@
-// src/types/wishlistContext.type.ts
 import { Wishlist } from "./wishlist.type";
 
 export interface WishlistContext {

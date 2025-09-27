@@ -1,14 +1,14 @@
 "use server"
-import { getMyToken } from "@/utilities/token"
+import { getAuthToken } from "@/utilities/token"
 import axios from "axios";
 
 export async function clearCartAction(){
-     const token = await getMyToken();
+     const token = await getAuthToken();
     if (!token) {
         throw Error("Login First")
     }
 
-    const {data} = await axios.delete(`${process.env.NEXT_PUBLIC_API_BASE_URL}cart`,{
+    const {data} = await axios.delete(`${process.env.API_BASE_URL}cart`,{
         headers: {
             token: token as string
         }

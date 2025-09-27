@@ -2,12 +2,11 @@
 import { decode } from "next-auth/jwt";
 import { cookies } from "next/headers";
 
-export async function getMyToken(){
-   const x =  (await cookies()).get("next-auth.session-token")?.value
+export async function getAuthToken(){
+  const cookieToken = await cookies();
 
-   const token = await decode({
-    token: x,
-    secret: process.env.NEXTAUTH_SECRET!
-   })
-   return token?.token
+  const authToken = cookieToken.get('next-auth.session-token')?.value||cookieToken.get('__Secure-next-auth.session-token')?.value;
+  const decodedToken = await decode({token:authToken,secret:process.env.NEXTAUTH_SECRET!})
+  // console.log('tokenddd',decodedToken?.token)
+  return decodedToken?.token
 }

@@ -1,14 +1,14 @@
 "use server"
 
-import { getMyToken } from "@/utilities/token"
+import { getAuthToken } from "@/utilities/token"
 
 export async function getUserCartAction(){
-    const token = await getMyToken()
+    const token = await getAuthToken()
     if(!token){
         throw Error("Login First")
     }
 
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}cart`,{
+    const response = await fetch(`${process.env.API_BASE_URL}cart`,{
         headers: {
             token: token as string
         }
