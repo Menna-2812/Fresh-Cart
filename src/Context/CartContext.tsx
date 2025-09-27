@@ -19,7 +19,7 @@ const CartContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [cartId, setCartId] = useState("");
 
-  async function AddProductToCart(id: string): Promise<CartResponse | null> {
+  async function AddProductToCart(id: string) {
     try {
       const data = await AddToCartAction(id);
       await getUserCart();
