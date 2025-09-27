@@ -9,15 +9,10 @@ import { LoginSchemaType, loginSchema } from '@/schema/login.schema'
 import { toast } from "sonner"
 import { signIn } from "next-auth/react"
 import  Link  from 'next/link';
-
-
-
 const Login = () => {
-
   useEffect(() => {
     document.title = "Login Now"  
   }, [])
-
   const form = useForm<LoginSchemaType>({
     defaultValues: {
       "email": "",
@@ -25,7 +20,6 @@ const Login = () => {
     },
     resolver: zodResolver(loginSchema)
   })
-
   async function handleLogin(values: LoginSchemaType) {
     const res = await signIn("credentials", {
       email: values.email,

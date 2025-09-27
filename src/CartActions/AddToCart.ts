@@ -1,26 +1,41 @@
-"use server"
+"use server";
 
 import { getMyToken } from "@/utilities/token";
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 
-export async function AddToCartAction(id: string) {
+interface AddToCartResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    cartId: string;
+    productId: string;
+    quantity: number;
+  };
+}
+
+export async function AddToCartAction(id: string): Promise<AddToCartResponse> {
   const token = await getMyToken();
 
   if (!token) {
-    throw new Error("Login first"); 
+    throw new Error("Login first");
   }
 
   const values = { productId: id };
 
-  const { data } = await axios.post(
-    "https://ecommerce.routemisr.com/api/v1/cart",
+  const response: AxiosResponse<AddToCartResponse> = await axios.post(
+    `${process.env.API_BASE_URL}cart`,
     values,
     {
       headers: {
-        token: token as string,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
       },
     }
   );
 
-  return data;
+  if (!response.data.success) {
+    throw new Error(response.data.message);
+  }
+
+  return response.data;
 }
