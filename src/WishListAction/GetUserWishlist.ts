@@ -5,7 +5,7 @@ export async function getUserWishlistAction() {
     if (!token) {
         throw Error("Login First")
     }
-    const response = await fetch("https://ecommerce.routemisr.com/api/v1/wishlist", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}wishlist`, {
         headers: {
             token: token as string
         }

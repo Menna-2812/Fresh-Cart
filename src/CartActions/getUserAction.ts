@@ -8,7 +8,7 @@ export async function getUserCartAction(){
         throw Error("Login First")
     }
 
-    const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart",{
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}cart`,{
         headers: {
             token: token as string
         }

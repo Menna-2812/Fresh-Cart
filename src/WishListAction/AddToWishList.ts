@@ -11,7 +11,7 @@ export async function AddToWishlistAction(id: string) {
         productId: id
     }
 
-    const { data } = await axios.post("https://ecommerce.routemisr.com/api/v1/wishlist", values, {
+    const { data } = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}wishlist`, values, {
         headers: {
             token: token as string
         }

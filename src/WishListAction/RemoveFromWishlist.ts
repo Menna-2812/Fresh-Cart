@@ -8,7 +8,7 @@ export async function removeWishlistItemAction(id: string){
     if(!token){
         throw Error("Login first")
     }
-    const {data} = await axios.delete(`https://ecommerce.routemisr.com/api/v1/wishlist/${id}`,{
+    const {data} = await axios.delete(`${process.env.NEXT_PUBLIC_API_BASE_URL}wishlist/${id}`,{
         headers: {
             token : token as string
         }
